@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青蛙换位 | Frog Swap</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body><main>
+<h1>青蛙换位</h1><div class="small">Frog Swap</div>
+<p>点击青蛙，让两边的三只青蛙交换位置。</p>
+<div class="legend"><span><i class="dot" style="background:#36a44e"></i>绿色向右 &#8594;</span><span><i class="dot" style="background:#bf822b"></i>橙色向左 &#8592;</span></div>
+<div id="pond" class="pond" aria-label="七片荷叶"></div>
+<p>步数：<strong id="count">0</strong>　|　最少：15 步</p>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div class="controls"><button id="undo">撤销一步</button><button id="reset">重新开始</button></div>
+<p class="small">规则：只能向前移动到相邻空荷叶，或跨过一只青蛙跳到空荷叶；不能后退，也不能跳过两只青蛙。</p>
+</main>
+<script src="src/game.js"></script>
+<script src="src/app.js"></script></body></html>
