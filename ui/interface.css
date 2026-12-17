@@ -1,0 +1,47 @@
+*{box-sizing:border-box} [hidden]{display:none!important} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#102b29;color:#f0edda;font:16px system-ui,sans-serif} button{font:inherit;color:inherit;background:#345f50;border:1px solid #85aa84;border-radius:14px;padding:.7rem 1.2rem;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:2px solid #f8df91;outline-offset:3px}#app{height:100dvh;isolation:isolate;position:relative;overflow:hidden;display:grid;place-items:center;background:#264e44}.pond{position:absolute;inset:-20%;z-index:0;background:radial-gradient(ellipse at 25% 24%,#b4ce9233,transparent 30%),repeating-radial-gradient(ellipse at 65% 75%,#57847730 0 2px,transparent 3px 26px),linear-gradient(#567c66,#254a40 42%,#183c3b);transition:none}#menu{position:relative;margin-top:0;display:grid;gap:12px;width:min(76vw,300px);text-align:center;transition:opacity .4s}h1{font-size:clamp(28px,7vw,48px);letter-spacing:2px;margin:0 0 8px;color:#f6e8af;text-shadow:0 3px 12px #163b2e}#play{background:#719457;color:#172d23;font-weight:bold;padding:15px}.menu-row{display:flex;gap:12px}.menu-row button{flex:1}#gameView{position:absolute;inset:0;animation:appear .4s}@keyframes appear{from{opacity:0}to{opacity:1}}#settingsGame{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));background:none;border:0;font-size:28px;padding:8px;z-index:3}#turnCounter{position:absolute;right:calc(40px + env(safe-area-inset-right, 0px));bottom:calc(44px + env(safe-area-inset-bottom, 0px));font-size:32px;font-weight:800;color:#fff5d4;text-shadow:0 2px 5px #102b29,0 0 10px #102b29;line-height:1.2;user-select:none}#board,#homeBoard{position:absolute;left:3%;right:3%;top:48%;height:clamp(62px,17vw,130px);display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));align-items:end;touch-action:none;user-select:none;overflow:visible}.leaf{position:relative;height:100%;display:grid;align-items:end;justify-items:center}.pad{width:98%;height:34%;border-radius:50%;background:radial-gradient(ellipse at 38% 25%,#9aba68,#507b4a 75%);box-shadow:0 5px #2d5b45;position:absolute;bottom:0}.frog{position:absolute;bottom:13%;width:100%;max-width:126px;aspect-ratio:1.25;display:grid;place-items:center;touch-action:none;z-index:1;transform-origin:center 85%;filter:drop-shadow(0 3px 2px #1b302780)}.frog svg{width:100%;height:100%;pointer-events:none}.frog.selected{filter:brightness(1.48) saturate(.75) drop-shadow(0 3px 2px #1b302780)}.frog.charge{scale:1.08 .8}.frog.shake{animation:shake .27s}@keyframes shake{25%,75%{translate:3px 0}50%{translate:-3px 0}}dialog{border:1px solid #6f9982;border-radius:22px;background:#203d35;color:#f0edda;padding:20px;width:min(94vw,390px);max-height:90dvh;text-align:center;box-shadow:0 18px 50px #0006}dialog::backdrop{background:#0a201ba6;backdrop-filter:blur(3px)}dialog h2{margin:0;font-size:23px}dialog p{margin:12px 0}dialog>button{display:block;width:100%;margin:10px 0 0}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog-head button{background:none;border:0;font-size:25px;padding:0 8px}#settingsDialog label{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #52736380}input[type=checkbox]{width:23px;height:23px;accent-color:#a5bf76}#budgets,.skin-nav{display:flex;align-items:center;justify-content:center;gap:9px}#budgets button.active{background:#a5bf76;color:#15352a}small,#skinHint{color:#bdcbb6}#skinName{flex:1;font-weight:bold}.skin-nav button{padding:4px 14px;font-size:24px}#toast{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);padding:8px 14px;background:#122b25df;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .2s;text-align:center;z-index:5}#toast.show{opacity:1}@media(max-height:430px){#menu{margin-top:0;gap:5px}#menu button{padding:5px 12px}h1{font-size:25px;margin:0}dialog{padding:12px}#settingsDialog label{padding:5px 0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* A single continuous scene: home and play share the very same board. */
+#world{position:absolute;inset:0;z-index:-1;transform-origin:50% 56%;transform:scale(1);transition:transform .75s cubic-bezier(.22,.75,.22,1);}
+.home #world{transform:scale(.72)}
+/* Fill the exposed edges with the same pond palette while zoomed out. */
+#world .pond{inset:-55%}
+.home #board,.leaving #board{pointer-events:none}
+#menu{z-index:2;text-shadow:0 2px 8px #132b24;}
+#menu button{background:#284e44e8;box-shadow:0 4px 18px #142b2555}#menu #play{background:#a1bb73;color:#172d23;text-shadow:none}
+#gameView{pointer-events:none;z-index:1}#settingsGame{pointer-events:auto}
+/* A flat repeating strip. All cards are front-facing and the same size. */
+#carousel{height:clamp(145px,45vw,205px);position:relative;overflow:hidden;touch-action:pan-y;user-select:none;cursor:grab;display:block}
+#carousel:active{cursor:grabbing}
+#skinTrack{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;will-change:transform}
+.skin-card{flex:none;height:100%;display:grid;place-items:center;pointer-events:none;padding:10px 16px;}
+.skin-card svg,.skin-card img{display:block;width:100%;max-height:100%;object-fit:contain;}
+.skin-card.locked svg,.skin-card.locked img{filter:brightness(0)}
+@media(max-height:430px){#carousel{height:125px}.skin-card{padding:4px 12px}}
+
+/* Keep the blurred first-level frogs visible below the menu. */
+#menu{align-self:start;margin-top:clamp(16px,10vh,90px)}
+@media(max-height:430px){#menu{margin-top:12px}}
+
+/* Push through the menu: objects approach the camera along Z and exit vertically. */
+#menu{perspective:750px;perspective-origin:50% 50%;transform-style:preserve-3d;transition:none}
+#menu>*{transform-origin:center;backface-visibility:hidden;will-change:auto;--fly-near:9vh;--fly-mid:28vh;--fly-out:110vh;}
+#menu>h1,#menu>#play{--fly-near:-9vh;--fly-mid:-28vh;--fly-out:-110vh;}
+.leaving #menu{pointer-events:none}
+.leaving #menu>*{animation:flyThrough .75s cubic-bezier(.42,.04,.72,.65) both;will-change:transform,opacity;}
+@keyframes flyThrough{
+  0%{transform:translate3d(0,0,0);opacity:1}
+  35%{transform:translate3d(0,var(--fly-near),100px);opacity:1}
+  70%{transform:translate3d(0,var(--fly-mid),350px);opacity:1}
+  92%{opacity:1}
+  100%{transform:translate3d(0,var(--fly-out),570px);opacity:0}
+}
+#world{transition-timing-function:cubic-bezier(.42,.04,.72,.65);}
+@media(prefers-reduced-motion:reduce){.leaving #menu>*{animation:none;opacity:0}}
+
+/* Cache-friendly camera: fixed blurred overlay fades over the same live board. No animated blur radius. */
+#homeBlur{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden;filter:blur(3.5px) brightness(.86);transition:opacity .75s ease;contain:layout style;}
+.home #homeBlur{visibility:visible;opacity:1;transition:none;}
+.leaving #homeBlur{visibility:visible;opacity:0;will-change:opacity;}
+.leaving #world{will-change:transform;}
+.frog svg{display:block;}
+#fpsMeter{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));z-index:10;pointer-events:none;background:#102b29d9;color:#fff5d4;font:12px monospace;padding:5px 8px;border-radius:6px;}
