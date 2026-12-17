@@ -1,45 +1,32 @@
-# 像素青蛙 V41 — 模块拆分版
+# FrogSwap V8 · 完整整合测试版
 
-## 如何安装到 GitHub
+## 安装（一次上传）
 
-1. 先备份现有的 `index.html`（可在 GitHub 历史记录中保留旧版）。
-2. 解压 ZIP。将压缩包内的文件及子目录放到原 `index.html` 所在目录（通常为仓库根目录），不要额外套一层文件夹。
-3. 用新版 `index.html` 替换原入口；原目录中其他不相关的文件先保留。同名文件请先备份。
-4. 提交到 GitHub，打开原 GitHub Pages 地址测试。如果 Pages 使用 `docs/` 发布目录，则放到 `docs/` 下而非仓库根目录。
-5. 无需 npm、构建工具、外部库或额外修改脚本路径。
+1. 解压 `FrogSwap_V8_full.zip`。
+2. 电脑打开 https://github.com/evolution262569-hub/FrogSwap/upload/main 。将解压后的所有文件和文件夹（不是外层压缩包或外层文件夹）一次拖进去。保持路径不变，提交更改。原有无关文件保留，不需要删除旧目录；同名文件会更新。
+3. GitHub Pages 发布目录如果是根目录，访问 https://evolution262569-hub.github.io/FrogSwap/ 。如果原来配置为 docs，则需相应调整部署目录。`index.html` 现在是正式游戏入口；`ui-test.html` 是相同入口的测试别名。旧 V41 单蛙测试入口为 `v41-demo.html`。
+4. 不要将独立体验 HTML 当成模块源码上传，它由同一套模块自动合并，供本地体验。
 
-## 文件清单（相对入口目录）
+## 文件用途
 
-| 路径 | 用途 |
-|---|---|
-| `index.html` | 页面入口，按钮、画布、脚本加载顺序 |
-| `style.css` | 页面颜色、按钮、布局、手机操作样式 |
-| `characters/frog.js` | 青蛙共享状态、颜色常量、数学工具 |
-| `characters/frogModel.js` | 身体、头部、眼睛、四肢、脚掌、关节几何与姿态 |
-| `characters/frogSkin.js` | 512×512 皮肤图集、UV 采样、上传、恢复及下载 |
-| `characters/animations/frogJump.js` | 单格、双格跳跃，关节关键帧、位移及落地 |
-| `characters/animations/frogTurn.js` | 180° 转身动作、时间及按钮 |
-| `characters/animations/frogCharge.js` | 蓄力姿态、压低身体、蓄力状态 |
-| `characters/animations/frogShake.js` | 无法跳跃时的晃动及恢复 |
-| `game/discs.js` | 三圆盘坐标、可跳判断、朝向与当前圆盘提示 |
-| `game/input.js` | 点击、长按、下拉、左右滑动及手势取消 |
-| `game/main.js` | 初始化和动画循环，协调各模块 |
-| `scene/platforms.js` | 画布、背景、圆盘模型及场景参数 |
-| `scene/renderer.js` | 软件三维渲染、关节表面平滑、光照、遮挡、阴影及圆盘缓存 |
-| `assets/skins/frog_skin_base_512.png` | 基础皮肤 PNG，可作为绘制新皮肤的模板；运行时仍由代码生成，不依赖此文件 |
-| `README.md` | 本说明 |
+- `index.html`、`ui-test.html`：游戏入口和测试入口。
+- `main.js`：主程序、状态、关卡和动作适配。
+- `gameplay/rules.js`：三关、跳跃、转向、通关判定。
+- `ui/interface.js`、`ui/interface.css`：界面、镜头、操作、设置、皮肤循环、胜利弹窗。
+- `characters/spritePlayer.js`：真实 V41 动作缓存播放、时间及位移控制。
+- `characters/frogModel.js`、`characters/frogSkin.js`、`characters/animations/`、`scene/renderer.js`：原始模型、UV、动作、软件渲染源码（用于 V41 测试和离线生成动画缓存）。
+- `game/`、`scene/platforms.js`、`style.css`、`v41-demo.html`：原 V41 单蛙演示保留。
+- `assets/skins/`：两组四款 512×512 源贴图与侧面预览图；预览图从实际 V41 模型渲染。
+- `assets/frames/`：四款动作缓存图集（每款213帧）。按显示刷新回调、时间戳取帧，不在运行时逐像素计算多个模型。
+- `assets/backgrounds/`：远景、树林、荷叶、水面反光四层及清理后的总图、独立可操作荷叶素材。
+- `tools/bake.cjs`、`tools/pack_frames.py`：重新生成真实模型缓存。需要 Node.js 和 Python Pillow。默认纹理采样步长4，修改环境变量 `TEXTURE_STEP` 可改变纹理细节，运行 `python tools/pack_frames.py` 后重新上传 frames 和侧面图。原512贴图不变。模型分辨率参数集中在 bake.cjs，修改尺寸时应同步更新 pack_frames.py、spritePlayer.js 和 CSS。
+- `tools/build_preview.py`：从正式模块源生成单文件体验版，运行 `python tools/build_preview.py FrogSwap_preview.html`。无需额外构建即可运行正式模块版。
+- `rules-test.html`：旧规则测试页；`V41-README.md`：旧演示说明。
 
-## 后续开发时修改哪里
+## 操作
 
-- 外观及关节：`frogModel.js`；头部曲面和腿部平滑渲染另涉及 `scene/renderer.js`。
-- 皮肤：`frogSkin.js`，或以基础 PNG 为模板制作自己的皮肤。
-- 动作：`characters/animations/` 对应文件。
-- 触控：`game/input.js`。
-- 荷叶、背景：`scene/platforms.js` 与 `scene/renderer.js`；圆盘位置在 `game/discs.js`。
-- 游戏规则：`game/discs.js`，以及新增的关卡模块。
+首次点击选择青蛙，再点击该青蛙跳一格；长按0.5秒或下拉跳两格；左右滑动掉头180度并消耗一次机会。禁止跳到占用荷叶，跳两格必须跨过一只青蛙。三关分别为7/9/11片荷叶、6/8/10只青蛙。设置可选初始转向3/5/7，下一局生效。第一关解锁第二组皮肤，第二关记录第三组解锁资格；第三组素材尚未设计，不能选用。皮肤成组切换。声音后续开发，开关只保存状态。围脖、头冠、独立嘴部模型尚未开发；腮红作为可选UV覆盖纹理，未提供则使用原头部贴图。
 
-## 版本边界与测试
+## 性能与测试
 
-本次仅拆分用户提供的 V41，保留单只青蛙、三个圆盘、原始模型参数、动画关键帧及控制方式。未增加三关、多只青蛙、荷叶美术或景深场景。采用原有共享全局状态，脚本加载顺序不可随意调整；多青蛙还需要后续将状态和渲染重构为实例化形式。
-
-所有 JS 文件通过 Node 语法检查；Chromium 中将各脚本按入口顺序内联后，验证初始渲染、单格及双格跳跃、受阻晃动、180° 转身、点击/长按/下拉/横滑、基础皮肤下载/上传/恢复，无未捕获 JS 异常。因测试环境禁止直接导航本地文件和本地 HTTP，未直接测试分文件 URL 加载；已核对入口引用路径均存在。未测试用户的实际 GitHub Pages 部署或手机性能，也未与原版逐像素比对。
+独立的 2.5D 图层有不同的推进幅度；下半部分是开阔水面，不包含岸边陆地或前景荷叶，游戏荷叶单独叠加。场景美术采用生成图层重组，并非逐像素精确切割原图。游戏以60 FPS为目标，`?fps=1` 查看刷新率采样与超过20ms的帧数。移动端刷新率、GPU、热降频与浏览器均可能影响实测，无法保证绝对稳定60 FPS。

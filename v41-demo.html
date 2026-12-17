@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>像素青蛙 · 三圆盘跳跃 · V41</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main><h2>像素青蛙 · 三圆盘跳跃 · V41</h2><canvas id="view" width="680" height="322" aria-label="可跳跃及手动转向的像素青蛙"></canvas><nav><button id="left">向左转 180°</button><button id="right">向右转 180°</button></nav><p>单击跳一格 · 长按 0.5 秒或下拉蓄力，松手跳两格 · 左右滑动掉头 180°</p><p id="angle"></p><nav><button id="jumpOne">跳一格</button><button id="jumpTwo">跳两格</button></nav><p id="discStatus">当前：1 号圆盘</p><nav><label class="upload">上传皮肤 PNG<input id="skinFile" type="file" accept="image/png,.png"></label><button id="resetSkin">恢复基础皮肤</button><button id="saveSkin">下载基础模板</button></nav><p id="skinStatus">皮肤尺寸：512 × 512 PNG · 只替换颜色，不改变模型</p></main>
+<!-- Keep the dependency order. No build tools or external libraries needed. -->
+<script src="./characters/frog.js"></script>
+<script src="./characters/frogModel.js"></script>
+<script src="./game/discs.js"></script>
+<script src="./scene/platforms.js"></script>
+<script src="./characters/frogSkin.js"></script>
+<script src="./characters/animations/frogJump.js"></script>
+<script src="./characters/animations/frogCharge.js"></script>
+<script src="./characters/animations/frogTurn.js"></script>
+<script src="./characters/animations/frogShake.js"></script>
+<script src="./scene/renderer.js"></script>
+<script src="./game/input.js"></script>
+<script src="./game/main.js"></script>
+</body>
+</html>
