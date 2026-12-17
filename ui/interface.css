@@ -45,3 +45,36 @@
 .leaving #world{will-change:transform;}
 .frog svg{display:block;}
 #fpsMeter{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));z-index:10;pointer-events:none;background:#102b29d9;color:#fff5d4;font:12px monospace;padding:5px 8px;border-radius:6px;}
+
+/* Actual V41 side-view sprites: transparent, pixel-preserving, cached by the browser. */
+.frog img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;image-rendering:pixelated;-webkit-user-drag:none}
+.skin-card img{image-rendering:pixelated;max-width:100%;height:auto;width:100%;-webkit-user-drag:none}
+
+/* Side-view pair, flat carousel: two frogs overlap by 44% of their width. */
+.skin-pair{position:relative;width:100%;height:100%;display:grid;align-items:center;isolation:isolate;}
+.skin-pair>div{position:absolute;width:69%;top:50%;transform:translateY(-50%);}
+.skin-pair .pair-a{left:0;z-index:1;transform:translateY(-57%);}
+.skin-pair .pair-a img{transform:scaleX(-1);}
+.skin-pair .pair-b{right:0;z-index:2;transform:translateY(-42%);}
+.skin-pair img{width:100%;height:auto;display:block;object-fit:contain;image-rendering:pixelated;}
+
+/* V8: real layered lake and independent sprite actors. */
+#app{background:#153b46}#world,.home #world{transform:none;transition:none;z-index:-1;}
+#world .pond{inset:0;background:#153b46;overflow:hidden;}
+.pond img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;pointer-events:none;image-rendering:pixelated;transform-origin:50% 57%;transition:transform .75s cubic-bezier(.42,.04,.72,.65);}
+.pond .depth-far{transform:scale(1.045)}.pond .depth-water{transform:scale(1.12)}.pond .depth-trees{transform:scale(1.09)}.pond .depth-lotus{transform:scale(1.15)}
+.home .pond img{transform:scale(1)}
+#board,#homeBoard{top:64%;height:clamp(42px,12vw,104px);left:3%;right:3%;transform-origin:50% 75%;transition:transform .75s cubic-bezier(.42,.04,.72,.65);}
+.home #board,.home #homeBoard{transform:scale(.82);}
+.leaf .pad{width:100%;height:auto;aspect-ratio:100/45;bottom:0;box-shadow:none;border-radius:0;background: url('../assets/backgrounds/playable_leaf.png') center/contain no-repeat;image-rendering:pixelated;}
+.frog{bottom:17%;width:90%;max-width:none;aspect-ratio:1.35;transform-origin:center bottom;filter:none;}
+.frog-sprite{position:absolute;width:155%;aspect-ratio:160/144;left:50%;bottom:0;transform:translate(-50%,43.0556%) scaleX(var(--dir,1));background-size:1200% 1800%;background-repeat:no-repeat;image-rendering:pixelated;pointer-events:none;}
+.frog.selected{filter:brightness(1.36) saturate(.80);z-index:2;}
+#homeBlur{filter:blur(4px) brightness(.76);}
+#menu{align-self:center;margin-top:0;}
+@media(orientation:portrait){#board,#homeBoard{top:61%;left:2%;right:2%}#menu{align-self:start;margin-top:clamp(30px,12vh,100px)}}
+@media(max-height:430px){#menu{align-self:start;margin-top:8px}#board,#homeBoard{top:65%;height:clamp(40px,11vh,70px)}#turnCounter{font-size:28px;bottom:calc(25px + env(safe-area-inset-bottom,0px));right:calc(36px + env(safe-area-inset-right,0px));}}
+/* Anchor the soles to the center of each playable pad at every level and aspect ratio. */
+.leaf{height:auto;aspect-ratio:100/45;align-self:end;}
+.frog{bottom:49%;}
+#settingsGame{color:#fff5d4;text-shadow:0 1px 4px #102b29,0 0 8px #102b29;}
