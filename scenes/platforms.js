@@ -1,0 +1,4 @@
+// V41 - canvas and scene background; original disc positions are in game/discs.js.
+const c=document.getElementById('view'),g=c.getContext('2d'),W=c.width,H=c.height,S=52,BASE_X=W/2,BASE_Y=H-57.2,im=g.createImageData(W,H),p=im.data,depth=new Float32Array(W*H),objs=[];
+const bg=[25,36,35],background=new Uint8ClampedArray(W*H*4);for(let y=0,k=0;y<H;y++)for(let x=0;x<W;x++,k++){let v=Math.max(0,1-Math.hypot((x-W/2)/W,(y-H*.48)/H)*1.5),shadow=Math.max(...DISC_X.map(v=>Math.exp(-((x-BASE_X-v*S)**2/6784+(y-(BASE_Y+3.2))**2/281.6))));let d=4*v-9*shadow;background[4*k]=bg[0]+d;background[4*k+1]=bg[1]+d;background[4*k+2]=bg[2]+d;background[4*k+3]=255}
+function buildPlatforms(){for(const x of DISC_X){obj([x,-.12,0],[1.98,.15,1.78],[103,112,96],'plate');obj([x,-.035,0],[1.91,.085,1.71],[152,157,129],'top');}}
