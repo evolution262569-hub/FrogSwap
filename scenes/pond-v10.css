@@ -1,0 +1,24 @@
+#world .pond{inset:0;overflow:hidden;touch-action:none;background:linear-gradient(#c4d7e2,#648b9e 30%,#183f55)}
+#pondCanvas{display:block;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;transition:filter .75s ease}
+.home #pondCanvas{filter:blur(2px) brightness(.83)}
+#board,#homeBoard,.scene-board{z-index:1}
+.home #board,.browsing #board{visibility:hidden;pointer-events:none}
+#homeBlur{z-index:2}
+.browsing #homeBlur{visibility:hidden;opacity:0}
+.scene-board{position:absolute;left:3%;right:3%;top:64%;height:clamp(42px,12vw,104px);display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));align-items:end;touch-action:none;user-select:none;overflow:visible;pointer-events:none}
+.pond-incoming{z-index:1;pointer-events:none!important}
+.pond-moving #board,.pond-moving #settingsGame,.pond-moving #skinBack{pointer-events:none!important}
+#app{touch-action:none}
+#levelLabel{position:absolute;left:16px;top:max(16px,env(safe-area-inset-top));font-weight:700;color:#fff5d4;text-shadow:0 2px 6px #102b29;pointer-events:none}
+#skinView{position:absolute;inset:0;z-index:2;pointer-events:none;text-align:center;color:#fff5d4;text-shadow:0 2px 7px #173b47}
+#skinView header{position:absolute;top:max(24px,env(safe-area-inset-top));left:8px;right:8px}
+#skinView h2{margin:0;font-size:clamp(20px,5vw,30px)}
+#skinView p{margin:8px 0;font-size:14px}
+#skinView footer{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));left:0;right:0;display:grid;justify-items:center;gap:10px}
+#skinBack{pointer-events:auto;min-width:120px}
+#skinView small{color:#fff5d4}
+.unmade-skin{filter:brightness(0) opacity(.5)!important}
+#pondAssetStatus{position:absolute;z-index:8;left:8px;top:8px;max-width:75%;font-size:12px;padding:5px 8px;background:#183442eb;color:white;border-radius:6px;pointer-events:none}
+@media(orientation:portrait){.scene-board{top:61%;left:2%;right:2%}}
+@media(max-height:430px){.scene-board{top:65%;height:clamp(40px,11vh,70px)}#skinView header{top:8px}#skinView footer{bottom:8px;gap:3px}#skinView footer button{padding:4px 14px}}
+@media(prefers-reduced-motion:reduce){#pondCanvas{transition:none}}
